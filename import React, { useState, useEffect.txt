@@ -1,0 +1,392 @@
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+export default function ReachoraFullSite() {
+  const [scrollY, setScrollY] = useState(0);
+  const [mobileMenu, setMobileMenu] = useState(false);
+
+  const services = [
+    {
+      title: "🚀 Instagram Growth",
+      desc: "We scale your Instagram with proven organic strategies, viral content planning, and audience targeting. Not just followers — real engagement that converts into brand value and income."
+    },
+    {
+      title: "📈 YouTube Growth & SEO",
+      desc: "Rank your videos higher with advanced keyword research, thumbnails, and algorithm strategies to build authority and consistent views."
+    },
+    {
+      title: "🎯 Facebook Ads",
+      desc: "High-converting ad campaigns designed to generate leads, sales, and maximum ROI with precise targeting."
+    },
+    {
+      title: "🎬 Video Editing",
+      desc: "Viral-style Reels, Shorts, and YouTube videos with engaging storytelling and edits that hook your audience."
+    },
+    {
+      title: "🎨 Graphic Design",
+      desc: "Premium thumbnails, branding, and creatives that increase clicks and make your content stand out."
+    },
+    {
+      title: "💡 Content Strategy",
+      desc: "Complete roadmap for your content — from niche to viral ideas — so you always stay ahead."
+    },
+  ];
+
+  const pricing = [
+    { name: "Basic", price: "₹2,999", features: ["8 Reels", "Strategy", "Thumbnails"] },
+    { name: "Pro", price: "₹4,999", features: ["20 Reels", "SEO", "Engagement"] },
+    { name: "Premium", price: "₹8,999", features: ["Full Mgmt", "Ads", "Consulting"] },
+  ];
+
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <div className="bg-gradient-to-br from-black via-gray-900 to-black text-gray-200 min-h-screen overflow-x-hidden">
+      
+      {/* NAV */}
+      <nav className="fixed top-0 w-full bg-black/70 backdrop-blur-xl border-b border-white/10 px-6 py-4 z-50 transition-all duration-300">
+        <div className="max-w-6xl mx-auto flex justify-between items-center">
+          <motion.h1 
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="text-white font-black text-xl cursor-pointer"
+          >
+            REACHORA
+          </motion.h1>
+          
+          {/* Desktop Menu */}
+          <div className="hidden md:flex gap-8 text-gray-300 text-sm font-medium">
+            <a href="#about" className="hover:text-yellow-400 transition-colors">About</a>
+            <a href="#services" className="hover:text-yellow-400 transition-colors">Services</a>
+            <a href="#pricing" className="hover:text-yellow-400 transition-colors">Pricing</a>
+            <a href="#contact" className="hover:text-yellow-400 transition-colors">Contact</a>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button 
+            onClick={() => setMobileMenu(!mobileMenu)}
+            className="md:hidden text-white text-2xl"
+          >
+            ☰
+          </button>
+        </div>
+
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {mobileMenu && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              className="md:hidden bg-black/90 backdrop-blur-lg border-t border-white/10 pt-4 pb-2"
+            >
+              <div className="flex flex-col gap-4 text-gray-300 text-sm font-medium px-2">
+                <a href="#about" className="hover:text-yellow-400 py-1">About</a>
+                <a href="#services" className="hover:text-yellow-400 py-1">Services</a>
+                <a href="#pricing" className="hover:text-yellow-400 py-1">Pricing</a>
+                <a href="#contact" className="hover:text-yellow-400 py-1">Contact</a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </nav>
+
+      {/* HERO */}
+      <section className="pt-32 pb-32 px-6 relative overflow-hidden">
+        {/* Particle Background */}
+        <div className="absolute inset-0 bg-gradient-to-r from-yellow-500/5 via-transparent to-purple-500/5 animate-pulse" />
+        
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="relative z-10 text-center max-w-4xl mx-auto"
+        >
+          <h1 className="text-6xl md:text-8xl font-black text-white mb-8 leading-tight">
+            Go <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-yellow-500 to-orange-500">Viral</span><br/>
+            <span className="block text-4xl md:text-5xl text-gray-400 font-light tracking-wide">Get Noticed</span>
+          </h1>
+          <p className="text-xl md:text-2xl text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
+            We grow your social media into a powerful brand 🚀
+          </p>
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="bg-gradient-to-r from-yellow-400 via-yellow-500 to-orange-500 text-black px-12 py-6 rounded-2xl font-bold text-lg shadow-2xl hover:shadow-yellow-500/25 transition-all duration-300"
+          >
+            Start Growing Now
+          </motion.button>
+        </motion.div>
+      </section>
+
+      {/* ABOUT */}
+      <section id="about" className="py-28 px-6 max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-20"
+        >
+          <h2 className="text-5xl font-black text-white mb-6 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+            💼 About Us
+          </h2>
+        </motion.div>
+
+        <p className="text-gray-400 text-lg mb-16 max-w-3xl mx-auto text-center leading-relaxed">
+          Reachora is a next-generation digital growth agency helping creators,
+          influencers, and businesses scale their online presence with premium strategies.
+          We don’t just manage social media — we build powerful personal brands that
+          generate influence, authority, and income.
+        </p>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="bg-white/5 backdrop-blur-xl p-10 rounded-3xl border border-white/10 hover:border-yellow-500/30 hover:bg-white/10 transition-all duration-500 hover:scale-[1.02]"
+          >
+            <h3 className="text-3xl font-black text-white mb-4">👑 Gautam Sharma</h3>
+            <p className="text-yellow-400 text-xl font-bold mb-4">CEO & Founder</p>
+            <p className="text-gray-400 leading-relaxed">
+              Visionary entrepreneur behind Reachora, focused on building a premium
+              digital growth ecosystem. Gautam specializes in scaling creators and
+              brands through innovative strategies and high-impact content systems.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="bg-white/5 backdrop-blur-xl p-10 rounded-3xl border border-white/10 hover:border-yellow-500/30 hover:bg-white/10 transition-all duration-500 hover:scale-[1.02]"
+          >
+            <h3 className="text-3xl font-black text-white mb-4">📊 Yashraj Joshi</h3>
+            <p className="text-yellow-400 text-xl font-bold mb-4">Co-Founder & CMO</p>
+            <p className="text-gray-400 leading-relaxed">
+              Marketing strategist and growth expert responsible for campaign execution,
+              audience targeting, and brand positioning. Yashraj ensures every project
+              delivers measurable results and maximum ROI.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section id="services" className="py-28 px-6 bg-white/3 backdrop-blur-sm">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-20 max-w-6xl mx-auto"
+        >
+          <h2 className="text-5xl font-black text-white mb-6 bg-gradient-to-r from-yellow-400 via-yellow-500 to-orange-500 bg-clip-text text-transparent">
+            🎯 Services
+          </h2>
+        </motion.div>
+
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {services.map((s, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: i * 0.1 }}
+              whileHover={{ 
+                scale: 1.05, 
+                y: -10,
+                backgroundColor: "#ffffff10",
+                borderColor: "#facc15"
+              }}
+              className="bg-white/5 backdrop-blur-xl p-10 rounded-3xl border border-white/10 transition-all duration-500 cursor-pointer group"
+            >
+              <h3 className="text-2xl font-black text-white mb-6 group-hover:text-yellow-400 transition-colors">{s.title}</h3>
+              <p className="text-gray-400 leading-relaxed text-lg">{s.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* WHY CHOOSE US */}
+      <section className="py-28 px-6 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mb-20"
+        >
+          <h2 className="text-5xl font-black text-white mb-6 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+            💡 Why Choose Us
+          </h2>
+        </motion.div>
+
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {[
+            { icon: "🚀", title: "Fast Growth", desc: "We deliver real organic growth with proven strategies." },
+            { icon: "🎯", title: "Target Audience", desc: "Reach the right people with precision targeting." },
+            { icon: "💰", title: "High ROI", desc: "Every rupee invested delivers maximum returns." }
+          ].map((item, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: i * 0.1 }}
+              whileHover={{ scale: 1.1 }}
+              className="bg-white/5 backdrop-blur-xl p-12 rounded-3xl border border-white/10 hover:border-yellow-500/50 transition-all duration-500"
+            >
+              <div className="text-4xl mb-6">{item.icon}</div>
+              <h3 className="text-2xl font-black text-white mb-4">{item.title}</h3>
+              <p className="text-gray-400 text-lg">{item.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* PRICING */}
+      <section id="pricing" className="py-28 px-6 bg-gradient-to-b from-gray-900/50 to-black">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-20"
+        >
+          <h2 className="text-5xl font-black text-white mb-6 bg-gradient-to-r from-yellow-400 via-yellow-500 to-orange-500 bg-clip-text text-transparent">
+            💰 Pricing
+          </h2>
+        </motion.div>
+
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {pricing.map((p, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: i * 0.1 }}
+              whileHover={{ y: -20, scale: 1.05 }}
+              className="relative bg-white/5 backdrop-blur-xl p-10 rounded-3xl border-2 border-white/10 hover:border-yellow-500/50 hover:bg-white/10 transition-all duration-700 text-center group"
+            >
+              <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-yellow-500 text-black px-6 py-2 rounded-xl font-bold text-sm">
+                {p.name}
+              </div>
+              <p className="text-4xl md:text-5xl font-black text-yellow-500 my-8">{p.price}</p>
+              <ul className="text-gray-400 mb-12 space-y-3">
+                {p.features.map((f, idx) => (
+                  <li key={idx} className="flex items-center gap-3">
+                    <div className="w-2 h-2 bg-yellow-500 rounded-full"/> {f}
+                  </li>
+                ))}
+              </ul>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="bg-gradient-to-r from-yellow-400 via-yellow-500 to-orange-500 text-black px-10 py-4 rounded-2xl font-bold text-lg shadow-2xl hover:shadow-yellow-500/50 w-full transition-all duration-300"
+              >
+                Get Started
+              </motion.button>
+            </motion.div>
+          ))}
+        </motion.div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="py-28 px-6 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mb-20"
+        >
+          <h2 className="text-5xl font-black text-white mb-6 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+            📞 Contact Us
+          </h2>
+          <p className="text-gray-400 text-xl mb-16 max-w-2xl mx-auto">
+            Ready to grow your brand? Let's start your journey today 🚀
+          </p>
+        </motion.div>
+
+        <div className="flex flex-col lg:flex-row justify-center gap-8 mb-12">
+          <motion.a
+            href="tel:6376100139"
+            initial={{ scale: 0.9, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            whileHover={{ scale: 1.05 }}
+            className="bg-white/5 backdrop-blur-xl p-10 rounded-3xl border border-white/10 hover:border-yellow-500/50 hover:bg-white/10 transition-all duration-500 flex-1 max-w-sm"
+          >
+            <p className="text-yellow-400 text-sm font-bold mb-2 uppercase tracking-wide">Sales & Support</p>
+            <p className="text-3xl font-black text-white">+91 6376100139</p>
+          </motion.a>
+
+          <motion.a
+            href="tel:9983739816"
+            initial={{ scale: 0.9, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            whileHover={{ scale: 1.05 }}
+            className="bg-gradient-to-br from-yellow-500/10 to-orange-500/10 backdrop-blur-xl p-10 rounded-3xl border border-yellow-500/30 hover:border-yellow-500/60 hover:scale-105 transition-all duration-500 flex-1 max-w-sm"
+          >
+            <p className="text-yellow-400 text-sm font-bold mb-2 uppercase tracking-wide">Founder Direct</p>
+            <p className="text-3xl font-black text-white">+91 9983739816</p>
+          </motion.a>
+        </div>
+
+        <p className="text-gray-500 text-lg font-mono">reachoracloud@gmail.com</p>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="py-20 text-center border-t border-white/10 bg-gradient-to-t from-black to-transparent">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+        >
+          <h2 className="text-4xl font-black text-white mb-6 bg-gradient-to-r from-yellow-400 via-yellow-500 to-orange-500 bg-clip-text text-transparent">
+            REACHORA
+          </h2>
+          <div className="w-24 h-1 bg-gradient-to-r from-yellow-500 to-orange-500 mx-auto mb-8 rounded-full"></div>
+          
+          <div className="space-y-4 mb-8">
+            <div>
+              <p className="text-white font-bold text-xl">👑 Gautam Sharma</p>
+              <p className="text-gray-400">CEO & Founder</p>
+            </div>
+            <div>
+              <p className="text-white font-bold text-xl">📊 Yashraj Joshi</p>
+              <p className="text-gray-400">Co-Founder & CMO</p>
+            </div>
+          </div>
+          
+          <p className="text-gray-600 text-sm tracking-wide">
+            © 2026 Reachora Cloud Agency. All rights reserved.
+          </p>
+        </motion.div>
+      </footer>
+
+      {/* FLOATING ACTION BUTTONS */}
+      <div className="fixed bottom-8 right-8 flex flex-col gap-4 z-50">
+        <motion.a
+          href="tel:6376100139"
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+          className="w-16 h-16 bg-gradient-to-r from-yellow-400 to-orange-500 text-black rounded-2xl shadow-2xl flex items-center justify-center text-2xl font-bold shadow-yellow-500/50 hover:shadow-yellow-500/75 transition-all duration-300"
+        >
+          📞
+        </motion.a>
+        <motion.a
+          href="https://wa.me/916376100139"
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+          className="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-2xl shadow-2xl flex items-center justify-center text-2xl font-bold shadow-green-500/50 hover:shadow-green-500/75 transition-all duration-300"
+        >
+          💬
+        </motion.a>
+      </div>
+
+      {/* Scroll Progress */}
+      <div className={`fixed top-0 left-0 w-full h-1 bg-gradient-to-r from-yellow-400 via-yellow-500 to-orange-500 origin-left z-40 transition-all duration-300`} 
+           style={{ transform: `scaleX(${Math.min(scrollY / 4000, 1)})` }} />
+    </div>
+  );
+}
